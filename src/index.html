@@ -1,0 +1,361 @@
+import { useState } from 'react';
+import {
+  LayoutDashboard,
+  Users,
+  ShoppingCart,
+  BarChart3,
+  Settings,
+  Bell,
+  Search,
+  TrendingUp,
+  TrendingDown,
+  DollarSign,
+  Package,
+  MoreHorizontal,
+  ChevronDown,
+  Menu,
+  X,
+} from 'lucide-react';
+
+function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const navigation = [
+    { name: 'Dashboard', icon: LayoutDashboard, active: true },
+    { name: 'Customers', icon: Users, active: false },
+    { name: 'Orders', icon: ShoppingCart, active: false },
+    { name: 'Analytics', icon: BarChart3, active: false },
+    { name: 'Settings', icon: Settings, active: false },
+  ];
+
+  const metrics = [
+    {
+      title: 'Total Revenue',
+      value: '$45,231.89',
+      change: '+20.1%',
+      trend: 'up',
+      icon: DollarSign,
+      color: 'bg-emerald-500',
+    },
+    {
+      title: 'Total Orders',
+      value: '2,350',
+      change: '+15.3%',
+      trend: 'up',
+      icon: ShoppingCart,
+      color: 'bg-blue-500',
+    },
+    {
+      title: 'Active Customers',
+      value: '1,234',
+      change: '+8.2%',
+      trend: 'up',
+      icon: Users,
+      color: 'bg-orange-500',
+    },
+    {
+      title: 'Products Sold',
+      value: '573',
+      change: '-2.4%',
+      trend: 'down',
+      icon: Package,
+      color: 'bg-rose-500',
+    },
+  ];
+
+  const recentOrders = [
+    { id: '#3210', customer: 'Olivia Martin', email: 'olivia@email.com', amount: '$1,999.00', status: 'Completed' },
+    { id: '#3209', customer: 'Ava Johnson', email: 'ava@email.com', amount: '$39.00', status: 'Pending' },
+    { id: '#3208', customer: 'Michael Brown', email: 'michael@email.com', amount: '$299.00', status: 'Completed' },
+    { id: '#3207', customer: 'Lisa Anderson', email: 'lisa@email.com', amount: '$599.00', status: 'Processing' },
+    { id: '#3206', customer: 'Ethan Davis', email: 'ethan@email.com', amount: '$99.00', status: 'Completed' },
+  ];
+
+  const activityFeed = [
+    { user: 'Sarah Chen', action: 'created a new order', time: '2 min ago', avatar: 'SC' },
+    { user: 'Mike Ross', action: 'updated customer profile', time: '15 min ago', avatar: 'MR' },
+    { user: 'Emma Wilson', action: 'processed refund #1234', time: '1 hour ago', avatar: 'EW' },
+    { user: 'James Lee', action: 'added new product', time: '2 hours ago', avatar: 'JL' },
+    { user: 'Anna Kim', action: 'resolved support ticket', time: '3 hours ago', avatar: 'AK' },
+  ];
+
+  const chartData = [40, 70, 45, 100, 75, 90, 55, 85, 60, 95, 80, 110];
+  const maxValue = Math.max(...chartData);
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-50 transform transition-transform duration-300 lg:translate-x-0 ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="p-6 border-b border-slate-200">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+                <LayoutDashboard className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-semibold text-lg text-slate-800">Acme Inc</span>
+            </div>
+            <button
+              className="lg:hidden p-1 hover:bg-slate-100 rounded"
+              onClick={() => setSidebarOpen(false)}
+            >
+              <X className="w-5 h-5 text-slate-500" />
+            </button>
+          </div>
+        </div>
+
+        <nav className="p-4 space-y-1">
+          {navigation.map((item) => (
+            <a
+              key={item.name}
+              href="#"
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
+                item.active
+                  ? 'bg-blue-50 text-blue-600 font-medium'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              }`}
+            >
+              <item.icon className={`w-5 h-5 ${item.active ? 'text-blue-600' : 'text-slate-400'}`} />
+              {item.name}
+            </a>
+          ))}
+        </nav>
+
+        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-slate-200">
+          <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-medium">
+              JD
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-slate-800 truncate">John Doe</p>
+              <p className="text-xs text-slate-500 truncate">john@acme.com</p>
+            </div>
+            <ChevronDown className="w-4 h-4 text-slate-400" />
+          </div>
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <div className="lg:pl-64">
+        {/* Header */}
+        <header className="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200 z-30">
+          <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
+            <div className="flex items-center gap-4">
+              <button
+                className="lg:hidden p-2 hover:bg-slate-100 rounded-lg"
+                onClick={() => setSidebarOpen(true)}
+              >
+                <Menu className="w-5 h-5 text-slate-600" />
+              </button>
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  className="w-48 sm:w-64 pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button className="relative p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                <Bell className="w-5 h-5 text-slate-600" />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full" />
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main className="p-4 sm:p-6 lg:p-8">
+          {/* Page title */}
+          <div className="mb-8">
+            <h1 className="text-2xl font-bold text-slate-800">Dashboard</h1>
+            <p className="text-slate-500 mt-1">Welcome back, John! Here's what's happening today.</p>
+          </div>
+
+          {/* Metrics grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+            {metrics.map((metric) => (
+              <div
+                key={metric.title}
+                className="bg-white rounded-xl p-6 border border-slate-200 hover:shadow-lg hover:border-slate-300 transition-all duration-300"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className={`p-3 rounded-lg ${metric.color}`}>
+                    <metric.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <button className="p-1 hover:bg-slate-100 rounded">
+                    <MoreHorizontal className="w-4 h-4 text-slate-400" />
+                  </button>
+                </div>
+                <div>
+                  <p className="text-sm text-slate-500 mb-1">{metric.title}</p>
+                  <p className="text-2xl font-bold text-slate-800">{metric.value}</p>
+                </div>
+                <div className="flex items-center gap-1 mt-3">
+                  {metric.trend === 'up' ? (
+                    <TrendingUp className="w-4 h-4 text-emerald-500" />
+                  ) : (
+                    <TrendingDown className="w-4 h-4 text-rose-500" />
+                  )}
+                  <span
+                    className={`text-sm font-medium ${
+                      metric.trend === 'up' ? 'text-emerald-500' : 'text-rose-500'
+                    }`}
+                  >
+                    {metric.change}
+                  </span>
+                  <span className="text-sm text-slate-400 ml-1">from last month</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Charts and Activity Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            {/* Revenue Chart */}
+            <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h2 className="text-lg font-semibold text-slate-800">Revenue Overview</h2>
+                  <p className="text-sm text-slate-500">Monthly revenue for 2024</p>
+                </div>
+                <select className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option>This Year</option>
+                  <option>Last Year</option>
+                </select>
+              </div>
+              <div className="h-64 flex items-end gap-2">
+                {chartData.map((value, index) => (
+                  <div key={index} className="flex-1 flex flex-col items-center gap-2">
+                    <div
+                      className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t-md transition-all duration-500 hover:from-blue-600 hover:to-blue-500"
+                      style={{ height: `${(value / maxValue) * 100}%` }}
+                    />
+                    <span className="text-xs text-slate-400">
+                      {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][index]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Activity Feed */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-lg font-semibold text-slate-800">Recent Activity</h2>
+                <a href="#" className="text-sm text-blue-600 hover:text-blue-700 font-medium">
+                  View all
+                </a>
+              </div>
+              <div className="space-y-4">
+                {activityFeed.map((activity, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-gradient-to-br from-slate-600 to-slate-700 rounded-full flex items-center justify-center text-white text-xs font-medium flex-shrink-0">
+                      {activity.avatar}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-slate-700">
+                        <span className="font-medium">{activity.user}</span>{' '}
+                        <span className="text-slate-500">{activity.action}</span>
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">{activity.time}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Recent Orders Table */}
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <div className="p-6 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-semibold text-slate-800">Recent Orders</h2>
+                  <p className="text-sm text-slate-500">You made 265 sales this month</p>
+                </div>
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                  View All Orders
+                </button>
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-slate-50">
+                  <tr>
+                    <th className="text-left py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      Order
+                    </th>
+                    <th className="text-left py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      Customer
+                    </th>
+                    <th className="text-left py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      Amount
+                    </th>
+                    <th className="text-left py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      Status
+                    </th>
+                    <th className="text-right py-3 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {recentOrders.map((order) => (
+                    <tr key={order.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="py-4 px-6">
+                        <span className="font-medium text-slate-800">{order.id}</span>
+                      </td>
+                      <td className="py-4 px-6">
+                        <div>
+                          <p className="font-medium text-slate-800">{order.customer}</p>
+                          <p className="text-sm text-slate-500">{order.email}</p>
+                        </div>
+                      </td>
+                      <td className="py-4 px-6">
+                        <span className="font-medium text-slate-800">{order.amount}</span>
+                      </td>
+                      <td className="py-4 px-6">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            order.status === 'Completed'
+                              ? 'bg-emerald-100 text-emerald-700'
+                              : order.status === 'Pending'
+                              ? 'bg-amber-100 text-amber-700'
+                              : 'bg-blue-100 text-blue-700'
+                          }`}
+                        >
+                          {order.status}
+                        </span>
+                      </td>
+                      <td className="py-4 px-6 text-right">
+                        <button className="p-1 hover:bg-slate-100 rounded">
+                          <MoreHorizontal className="w-4 h-4 text-slate-400" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;
